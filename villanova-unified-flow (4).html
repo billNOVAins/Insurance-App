@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Insured — villaNOVA Insurance Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy2: #162336;
+  --navy3: #1A2E42;
+  --steel: #3D5A73;
+  --sky: #4E8EBC;
+  --sky-pale: #EAF3FA;
+  --silver: #B8CDD9;
+  --mist: #F2F7FB;
+  --cloud: #F0F5FA;
+  --white: #FDFEFF;
+  --gold: #C9A84C;
+  --gold-pale: #FDF6E3;
+  --green: #1E7A4F;
+  --green-pale: #EAF5EF;
+  --amber: #C87A2E;
+  --red: #B5372A;
+  --border: #C8D8E8;
+  --text: #1A2535;
+  --muted: #5A6A7A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; font-weight:300; background:var(--mist); color:var(--text); min-height:100vh; overflow-x:hidden; }
+
+/* ══ TOPBAR ══════════════════════════════════════════ */
+.topbar {
+  background:var(--navy);
+  padding:13px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:200;
+  box-shadow:0 2px 16px rgba(13,27,42,0.4);
+}
+.brand { font-family:'DM Sans',sans-serif; font-size:17px; font-weight:700; color:#fff; }
+.brand span { color:var(--gold); }
+.topbar-right { text-align:right; font-size:11px; color:var(--silver); line-height:1.7; }
+.topbar-right a { color:var(--sky); text-decoration:none; }
+
+/* ══ PHASE INDICATOR ═════════════════════════════════ */
+.phase-bar {
+  background:var(--navy2);
+  padding:0 32px;
+  display:flex;
+  max-width:100%;
+}
+.phase-tab {
+  padding:10px 24px;
+  font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--steel); border-bottom:2px solid transparent;
+  display:flex; align-items:center; gap:8px;
+  transition:all 0.3s;
+}
+.phase-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+.phase-tab.done   { color:var(--sky);  border-bottom-color:var(--sky); }
+.phase-tab .num {
+  width:18px; height:18px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:700;
+  background:transparent; border:1px solid currentColor;
+  flex-shrink:0;
+}
+.phase-tab.done .num { background:var(--sky); border-color:var(--sky); color:#fff; }
+
+/* ══ SCREENS ═════════════════════════════════════════ */
+.screen { display:none; }
+.screen.active { display:block; animation:screenIn 0.5s cubic-bezier(.4,0,.2,1) both; }
+
+@keyframes screenIn {
+  from { opacity:0; transform:translateX(40px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes screenOut {
+  from { opacity:1; transform:translateX(0); }
+  to   { opacity:0; transform:translateX(-40px); }
+}
+
+/* ══ INTAKE HERO ═════════════════════════════════════ */
+.intake-hero {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#1a3550 100%);
+  padding:52px 32px 44px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.intake-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 50%,rgba(78,142,188,0.14) 0%,transparent 60%);
+}
+.hero-eyebrow {
+  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--gold); font-weight:600; margin-bottom:14px; position:relative;
+}
+.intake-hero h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,46px);
+  font-weight:400; color:#fff; line-height:1.15; margin-bottom:12px; position:relative;
+}
+.intake-hero h1 em { font-style:italic; color:var(--gold); }
+.intake-hero p { font-size:14px; color:var(--silver); max-width:480px; margin:0 auto; line-height:1.7; position:relative; }
+.timer-badge {
+  display:inline-flex; align-items:center; gap:7px; margin-top:18px;
+  font-size:11px; color:var(--sky); letter-spacing:0.08em; position:relative;
+}
+
+/* Progress dots */
+.dots-row { display:flex; justify-content:center; gap:8px; padding:16px 0 0; }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--border); transition:all 0.3s; }
+.dot.active { background:var(--sky); transform:scale(1.3); }
+.dot.done   { background:var(--green); }
+
+/* Progress bar */
+.prog-line { height:3px; background:var(--navy2); }
+.prog-fill { height:3px; background:linear-gradient(90deg,var(--sky),var(--gold)); transition:width 0.5s cubic-bezier(.4,0,.2,1); width:0%; }
+
+/* ══ INTAKE QUESTIONS ════════════════════════════════ */
+.q-main { max-width:660px; margin:0 auto; padding:36px 20px 80px; }
+
+.q-wrap { animation:slideIn 0.35s cubic-bezier(.4,0,.2,1) both; }
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(28px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.q-num  { font-size:10px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:7px; }
+.q-text { font-family:'Playfair Display',serif; font-size:clamp(20px,3.5vw,28px); font-weight:400; color:var(--navy); line-height:1.3; margin-bottom:7px; }
+.q-hint { font-size:13px; color:var(--muted); margin-bottom:22px; line-height:1.6; }
+
+.opts { display:grid; gap:9px; }
+.opts.two { grid-template-columns:1fr 1fr; }
+
+.opt {
+  background:var(--white); border:1.5px solid var(--border);
+  padding:13px 16px; cursor:pointer;
+  display:flex; align-items:flex-start; gap:11px;
+  transition:all 0.16s; user-select:none;
+}
+.opt:hover { border-color:var(--sky); background:var(--sky-pale); }
+.opt.sel   { border-color:var(--navy); background:var(--sky-pale); }
+.opt.sel .chk { background:var(--navy); border-color:var(--navy); color:#fff; }
+.chk {
+  width:20px; height:20px; border-radius:50%; border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; flex-shrink:0; margin-top:1px;
+  background:var(--mist); transition:all 0.16s;
+}
+.opt-icon { font-size:21px; flex-shrink:0; line-height:1; margin-top:-1px; }
+.opt-lbl  { font-size:13.5px; font-weight:500; color:var(--navy); line-height:1.3; margin-bottom:1px; }
+.opt-dsc  { font-size:11.5px; color:var(--muted); line-height:1.5; }
+
+.multi-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--sky); font-weight:600; margin-bottom:11px;
+  padding:4px 10px; border:1px solid var(--sky); background:var(--sky-pale);
+}
+
+.q-input {
+  width:100%; padding:13px 15px;
+  border:1.5px solid var(--border); background:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:15px; font-weight:400;
+  color:var(--navy); outline:none; transition:border-color 0.2s, box-shadow 0.2s;
+}
+.q-input:focus { border-color:var(--sky); box-shadow:0 0 0 3px rgba(78,142,188,0.1); }
+.q-input::placeholder { color:var(--silver); }
+
+.val-msg { font-size:12px; color:var(--red); margin-top:8px; display:none; }
+
+/* Nav */
+.nav-row { display:flex; align-items:center; justify-content:space-between; margin-top:26px; gap:10px; }
+.btn-back {
+  background:none; border:1.5px solid var(--border); color:var(--muted);
+  font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500;
+  letter-spacing:0.1em; text-transform:uppercase; padding:10px 20px;
+  cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:7px;
+}
+.btn-back:hover { border-color:var(--steel); color:var(--navy); }
+.btn-next {
+  background:var(--navy); color:#fff; border:none;
+  font-family:'DM Sans',sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:0.15em; text-transform:uppercase; padding:13px 30px;
+  cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:9px; flex:1; justify-content:center;
+}
+.btn-next:hover { background:var(--steel); }
+.btn-next:disabled { background:var(--border); cursor:not-allowed; }
+
+/* ══ TRANSITION SCREEN ═══════════════════════════════ */
+#transitionScreen {
+  display:none;
+  min-height:70vh;
+  align-items:center; justify-content:center;
+  flex-direction:column; text-align:center;
+  padding:60px 32px;
+  background:var(--navy);
+}
+#transitionScreen.active { display:flex; }
+
+.transition-spinner {
+  width:56px; height:56px;
+  border:3px solid rgba(200,216,232,0.2);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin 0.9s linear infinite;
+  margin-bottom:28px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.transition-title {
+  font-family:'Playfair Display',serif; font-size:30px; font-weight:400;
+  color:#fff; margin-bottom:10px;
+}
+.transition-title em { font-style:italic; color:var(--gold); }
+.transition-sub { font-size:13.5px; color:var(--silver); line-height:1.7; max-width:420px; }
+
+.profile-pills {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  margin-top:24px; max-width:480px;
+}
+.profile-pill {
+  font-size:11px; font-weight:500; padding:5px 14px;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(200,216,232,0.25);
+  color:var(--silver);
+}
+.profile-pill.highlight { background:rgba(201,168,76,0.15); border-color:var(--gold); color:var(--gold); }
+
+/* ══ SUPPLEMENTAL FORM ═══════════════════════════════ */
+.app-header {
+  background:var(--navy);
+  padding:0;
+  box-shadow:0 2px 20px rgba(13,27,42,0.3);
+}
+.app-header-inner {
+  max-width:920px; margin:0 auto;
+  padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.profile-summary-bar {
+  background:var(--navy3);
+  padding:10px 28px;
+}
+.profile-summary-inner {
+  max-width:920px; margin:0 auto;
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+}
+.profile-summary-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--silver); font-weight:600; }
+.profile-chip {
+  font-size:11px; font-weight:500; padding:3px 12px;
+  background:rgba(255,255,255,0.07); border:1px solid rgba(200,216,232,0.2);
+  color:var(--silver);
+}
+.profile-chip.gold { background:rgba(201,168,76,0.15); border-color:rgba(201,168,76,0.4); color:var(--gold); }
+
+.app-prog-wrap { background:var(--navy2); }
+.app-prog-inner { max-width:920px; margin:0 auto; display:flex; }
+.app-prog-step {
+  flex:1; padding:8px 2px; font-size:9px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--steel); text-align:center; border-bottom:2px solid transparent;
+  transition:all 0.3s; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.app-prog-step.active { color:var(--gold); border-bottom-color:var(--gold); }
+.app-prog-step.done   { color:var(--sky);  border-bottom-color:var(--sky); }
+
+.app-main { max-width:920px; margin:0 auto; padding:32px 24px 80px; }
+
+.app-title { margin-bottom:28px; }
+.app-eyebrow { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--sky); font-weight:500; margin-bottom:5px; }
+.app-title h2 { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--navy); line-height:1.15; margin-bottom:7px; }
+.app-title p  { font-size:13px; color:var(--muted); line-height:1.7; max-width:560px; }
+
+/* ── Panels ── */
+.panel {
+  background:var(--white); border:1px solid var(--border);
+  margin-bottom:18px; overflow:hidden;
+  animation:fadeUp 0.5s ease both;
+}
+.panel.hidden { display:none; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.panel:nth-child(1){animation-delay:0.05s}.panel:nth-child(2){animation-delay:0.1s}
+.panel:nth-child(3){animation-delay:0.15s}.panel:nth-child(4){animation-delay:0.2s}
+.panel:nth-child(5){animation-delay:0.25s}.panel:nth-child(6){animation-delay:0.3s}
+
+.ph {
+  background:var(--navy); padding:13px 24px;
+  display:flex; align-items:center; gap:11px;
+}
+.pnum {
+  width:23px; height:23px; border:1px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:700; color:var(--gold); flex-shrink:0;
+}
+.ptitle { font-family:'DM Serif Display',serif; font-size:15px; color:#fff; }
+.psub   { font-size:10px; color:var(--silver); margin-top:1px; }
+.pb     { padding:22px 24px 18px; }
+
+/* ── Form grid ── */
+.fg   { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; }
+.fg3  { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px 16px; }
+.fg1  { display:grid; grid-template-columns:1fr; gap:14px; }
+.f   { display:flex; flex-direction:column; gap:4px; }
+.f.s2 { grid-column:span 2; }
+.f.s3 { grid-column:span 3; }
+.f.sf { grid-column:1/-1; }
+.fl {
+  font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--steel);
+}
+.fl .r { color:var(--gold); margin-left:2px; }
+.fl .h { font-size:9.5px; font-weight:300; text-transform:none; letter-spacing:0; color:var(--muted); margin-left:5px; }
+
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea {
+  width:100%; padding:8px 11px;
+  border:1px solid var(--border); background:var(--cloud);
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:400;
+  color:var(--text); outline:none;
+  transition:border-color 0.2s,background 0.2s; -webkit-appearance:none;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--sky); background:var(--white);
+  box-shadow:0 0 0 3px rgba(78,142,188,0.1);
+}
+input.err,select.err,textarea.err { border-color:var(--red); background:#FEF9F9; }
+textarea { resize:vertical; min-height:78px; line-height:1.6; }
+select {
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6580' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center; padding-right:30px;
+}
+
+.rr,.cr { display:flex; flex-wrap:wrap; gap:6px; margin-top:3px; }
+.rr label,.cr label {
+  display:flex; align-items:center; gap:5px;
+  font-size:12px; font-weight:400; letter-spacing:0; text-transform:none;
+  color:var(--text); cursor:pointer; padding:5px 12px;
+  border:1px solid var(--border); background:var(--cloud);
+  transition:all 0.15s; user-select:none;
+}
+.rr label:hover,.cr label:hover { border-color:var(--sky); background:var(--sky-pale); }
+.rr label:has(input:checked),.cr label:has(input:checked) {
+  border-color:var(--navy); background:var(--sky-pale); color:var(--navy); font-weight:500;
+}
+.rr input,.cr input { width:12px; height:12px; accent-color:var(--navy); cursor:pointer; padding:0; }
+
+.pdiv { height:1px; background:var(--border); margin:15px 0; grid-column:1/-1; }
+.slbl { font-size:9px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--sky); margin-bottom:12px; grid-column:1/-1; }
+
+.pfx { display:flex; align-items:stretch; }
+.pfx-s { padding:8px 10px; background:var(--navy); color:var(--silver); font-size:13px; font-weight:500; border:1px solid var(--navy); border-right:none; display:flex; align-items:center; }
+.pfx input { flex:1; }
+
+/* Loss table */
+.ltbl { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:7px; }
+.ltbl th { background:var(--navy); color:var(--silver); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; padding:8px 11px; text-align:left; }
+.ltbl td { padding:3px; border-bottom:1px solid var(--border); }
+.ltbl tr:last-child td { border-bottom:none; }
+.ltbl input,.ltbl select { font-size:11px; padding:6px 8px; }
+.add-row-btn { background:none; border:1px dashed var(--border); color:var(--sky); font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; cursor:pointer; transition:all 0.2s; width:100%; margin-top:6px; }
+.add-row-btn:hover { border-color:var(--sky); background:var(--sky-pale); }
+.rm-row { background:none; border:none; color:var(--red); cursor:pointer; font-size:14px; padding:0 4px; opacity:0.6; }
+.rm-row:hover { opacity:1; }
+
+/* Policy-specific panels */
+.panel[data-pol] { display:none; }
+.panel[data-pol].vis { display:block; }
+
+/* Submit */
+.sub-wrap { background:var(--white); border:1px solid var(--border); padding:26px 24px; }
+.sub-note { font-size:12px; color:var(--muted); line-height:1.7; margin-bottom:18px; padding-left:13px; border-left:3px solid var(--gold); }
+.cert-row { display:flex; align-items:flex-start; gap:10px; padding:13px; background:var(--cloud); border:1px solid var(--border); margin-bottom:18px; }
+.cert-row input[type=checkbox] { width:14px; height:14px; margin-top:2px; accent-color:var(--navy); flex-shrink:0; padding:0; cursor:pointer; }
+.cert-row span { font-size:12px; color:var(--text); line-height:1.6; }
+.err-banner { background:#FEF2F2; border:1px solid #F8C9C9; padding:11px 15px; font-size:12px; color:var(--red); display:none; margin-bottom:13px; }
+.sub-btn {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--navy); color:#fff; border:none;
+  padding:13px 34px; font-family:'DM Sans',sans-serif;
+  font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+  cursor:pointer; transition:all 0.2s;
+}
+.sub-btn:hover { background:var(--navy3); gap:13px; }
+.sub-btn svg { width:14px; height:14px; }
+
+/* Final success */
+.final-success {
+  text-align:center; padding:70px 28px;
+  background:var(--white); border:1px solid var(--border);
+}
+.suc-icon {
+  width:58px; height:58px; background:var(--green-pale); border:2px solid #B2D8C0;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  margin:0 auto 18px;
+}
+.suc-icon svg { width:25px; height:25px; color:var(--green); }
+.final-success h2 { font-family:'DM Serif Display',serif; font-size:30px; color:var(--navy); margin-bottom:9px; }
+.final-success p { font-size:13px; color:var(--muted); line-height:1.7; max-width:400px; margin:0 auto 26px; }
+.suc-info { background:var(--cloud); border:1px solid var(--border); padding:16px 22px; max-width:340px; margin:0 auto; font-size:13px; text-align:left; line-height:2; }
+.suc-info strong { color:var(--navy); font-weight:600; }
+
+/* ══ STATES ══════════════════════════════════════════ */
+const-opts = "";
+
+@media(max-width:620px){
+  .topbar{padding:10px 14px;flex-direction:column;align-items:flex-start;gap:6px;}
+  .topbar-right{text-align:left;}
+  .phase-bar{padding:0 14px;}
+  .q-main{padding:22px 14px 60px;}
+  .opts.two{grid-template-columns:1fr;}
+  .app-header-inner{padding:12px 14px;flex-direction:column;align-items:flex-start;gap:6px;}
+  .profile-summary-bar,.app-prog-wrap{padding-left:0;padding-right:0;}
+  .app-main{padding:18px 12px 60px;}
+  .pb{padding:16px 12px;}
+  .fg,.fg3{grid-template-columns:1fr;}
+  .f.s2,.f.s3,.f.sf{grid-column:1;}
+  .sub-wrap{padding:18px 12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <div class="brand">villa<span>NOVA</span> Insurance Partners</div>
+  <div class="topbar-right">
+    <div><strong style="color:#fff">Bill McDonough</strong> · 484-552-3489</div>
+    <div><a href="/cdn-cgi/l/email-protection#33515a5f5f735d5c45525a5d404641525d5056435241475d5641401d505c5e"><span class="__cf_email__" data-cfemail="482a2124240826273e2921263b3d3a29262b2d38293a3c262d3a3b662b2725">[email&#160;protected]</span></a></div>
+  </div>
+</div>
+
+<!-- ══ PHASE BAR ══ -->
+<div class="phase-bar" id="phaseBar">
+  <div class="phase-tab active" id="phase1tab">
+    <span class="num">1</span> Quick Assessment
+  </div>
+  <div class="phase-tab" id="phase2tab">
+    <span class="num">2</span> Full Application
+  </div>
+  <div class="phase-tab" id="phase3tab">
+    <span class="num">3</span> Submitted
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 1 — INTAKE QUESTIONNAIRE
+══════════════════════════════════════════════════ -->
+<div class="screen active" id="intakeScreen">
+
+  <div class="intake-hero">
+    <div class="hero-eyebrow">Step 1 of 2 — Quick Assessment</div>
+    <h1>Let's find the right<br><em>coverage for you</em></h1>
+    <p>A few quick questions to build your profile. Then we'll drop you right into the full application — pre-configured for your business type.</p>
+    <div class="timer-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      About 3 minutes total
+    </div>
+  </div>
+
+  <div class="prog-line"><div class="prog-fill" id="intakeProg"></div></div>
+  <div class="dots-row" id="intakeDots"></div>
+
+  <div class="q-main" id="qMain"></div>
+</div>
+
+<!-- ══ TRANSITION SCREEN ══ -->
+<div class="screen" id="transitionScreen">
+  <div style="min-height:70vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:60px 32px;background:var(--navy);">
+    <div class="transition-spinner"></div>
+    <div class="transition-title">Building your <em>application</em></div>
+    <div class="transition-sub" id="transitionSub">Reviewing your profile and pre-configuring the right form sections for you...</div>
+    <div class="profile-pills" id="transitionPills"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 2 — SUPPLEMENTAL APPLICATION
+══════════════════════════════════════════════════ -->
+<div class="screen" id="appScreen">
+
+  <!-- App sticky header -->
+  <div style="position:sticky;top:52px;z-index:100;">
+    <div class="app-header">
+      <div class="app-header-inner">
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#fff;">Supplemental Application</div>
+          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);margin-top:2px;" id="appPolicyLabel">General / BOP</div>
+        </div>
+        <div style="text-align:right;font-size:11px;color:var(--silver);line-height:1.7;">
+          <div><strong style="color:#fff">Bill McDonough</strong> · Account Manager</div>
+          <div><a href="/cdn-cgi/l/email-protection#ff9d969393bf9190899e96918c8a8d9e919c9a8f9e8d8b919a8d8cd19c9092" style="color:var(--sky);text-decoration:none;"><span class="__cf_email__" data-cfemail="cba9a2a7a78ba5a4bdaaa2a5b8beb9aaa5a8aebbaab9bfa5aeb9b8e5a8a4a6">[email&#160;protected]</span></a></div>
+        </div>
+      </div>
+    </div>
+    <div class="profile-summary-bar">
+      <div class="profile-summary-inner" id="profileSummaryBar">
+        <span class="profile-summary-label">Your Profile:</span>
+      </div>
+    </div>
+    <div class="app-prog-wrap">
+      <div class="app-prog-inner" id="appProgInner"></div>
+    </div>
+  </div>
+
+  <div class="app-main">
+    <div class="app-title">
+      <div class="app-eyebrow">Step 2 of 2 — Full Application</div>
+      <h2 id="appFormTitle">Business Insurance Application</h2>
+      <p id="appFormDesc">Complete all sections below. Fields marked <span style="color:var(--gold);font-weight:600">✦</span> are required.</p>
+    </div>
+
+    <form id="appForm" novalidate>
+
+      <!-- §1 Business & Contact -->
+      <div class="panel" id="sec1">
+        <div class="ph"><div class="pnum">1</div><div><div class="ptitle">Business & Contact Information</div><div class="psub">Legal entity, DBA, and primary contact</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f s2"><label class="fl">Legal Business Name <span class="r">✦</span></label><input type="text" name="legal_name" required></div>
+            <div class="f"><label class="fl">DBA / Trade Name <span class="h">if different</span></label><input type="text" name="dba_name" placeholder="Doing business as..."></div>
+            <div class="f"><label class="fl">Entity Type <span class="r">✦</span></label><select name="entity_type" required><option value="">Select</option><option>Sole Proprietor</option><option>LLC</option><option>S-Corp</option><option>C-Corp</option><option>Partnership</option><option>Other</option></select></div>
+            <div class="f"><label class="fl">State of Formation <span class="r">✦</span></label><select name="state_formed" required><option value="">—</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+            <div class="f"><label class="fl">Year Established <span class="r">✦</span></label><input type="number" name="year_est" placeholder="e.g. 2018" min="1900" max="2030" required></div>
+            <div class="f"><label class="fl">Federal EIN</label><input type="text" name="ein" placeholder="XX-XXXXXXX"></div>
+            <div class="pdiv"></div>
+            <div class="f s2"><label class="fl">Business Address <span class="r">✦</span></label><input type="text" name="address" required></div>
+            <div class="f"><label class="fl">City <span class="r">✦</span></label><input type="text" name="city" required></div>
+            <div class="f"><label class="fl">State <span class="r">✦</span></label><select name="state" required><option value="">—</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+            <div class="f"><label class="fl">ZIP <span class="r">✦</span></label><input type="text" name="zip" maxlength="10" required></div>
+            <div class="pdiv"></div>
+            <div class="f"><label class="fl">Contact Name <span class="r">✦</span></label><input type="text" name="contact_name" required></div>
+            <div class="f"><label class="fl">Title / Role</label><input type="text" name="contact_title" placeholder="Owner, Manager..."></div>
+            <div class="f"><label class="fl">Phone <span class="r">✦</span></label><input type="tel" name="contact_phone" required></div>
+            <div class="f"><label class="fl">Email <span class="r">✦</span></label><input type="email" name="contact_email" required></div>
+            <div class="f"><label class="fl">Desired Effective Date</label><input type="text" name="eff_date" placeholder="MM/DD/YYYY"></div>
+            <div class="f"><label class="fl">Current Carrier <span class="h">if any</span></label><input type="text" name="current_carrier"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §2 Operations -->
+      <div class="panel" id="sec2">
+        <div class="ph"><div class="pnum">2</div><div><div class="ptitle">Business Operations</div><div class="psub">What you do, where, and who works for you</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Describe Your Business <span class="r">✦</span></label><textarea name="ops_desc" placeholder="What does your business do? Who are your customers? How do you deliver your product or service?" required></textarea></div>
+            <div class="f sf"><label class="fl">Location Type <span class="r">✦</span></label><div class="rr"><label><input type="radio" name="loc_type" value="Home-based" required> Home-based</label><label><input type="radio" name="loc_type" value="Commercial office/studio"> Commercial office</label><label><input type="radio" name="loc_type" value="Retail storefront"> Retail storefront</label><label><input type="radio" name="loc_type" value="Client locations"> At client locations</label><label><input type="radio" name="loc_type" value="Online only"> Online only</label><label><input type="radio" name="loc_type" value="Multiple"> Multiple / mixed</label></div></div>
+            <div class="f"><label class="fl">Full-Time Employees</label><input type="number" name="ft_emp" placeholder="0" min="0"></div>
+            <div class="f"><label class="fl">Part-Time / Contractors</label><input type="number" name="pt_emp" placeholder="0" min="0"></div>
+            <div class="f"><label class="fl">States of Operation <span class="r">✦</span></label><input type="text" name="states_ops" placeholder="e.g. PA, NJ, DE or Nationwide" required></div>
+            <div class="f"><label class="fl">Total Annual Revenue <span class="r">✦</span></label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="total_rev" placeholder="0" min="0" required></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Products (conditional) -->
+      <div class="panel" data-pol="products" id="sec_prod">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Products & Inventory</div><div class="psub">Product sourcing, categories, and sales channels</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Describe All Products You Sell <span class="r">✦</span></label><textarea name="prod_desc" placeholder="List all products including any DBA or private-label lines." required></textarea></div>
+            <div class="f sf"><label class="fl">Do you manufacture? <span class="r">✦</span></label><div class="rr"><label><input type="radio" name="manufactures" value="No — resell/private-label" required> No — resell / private-label</label><label><input type="radio" name="manufactures" value="Yes — partially"> Yes — partially</label><label><input type="radio" name="manufactures" value="Yes — fully"> Yes — fully</label></div></div>
+            <div class="f sf"><label class="fl">Do you import?</label><div class="rr"><label><input type="radio" name="imports" value="No — domestic"> No — domestic only</label><label><input type="radio" name="imports" value="Yes — some"> Yes — some</label><label><input type="radio" name="imports" value="Yes — all"> Yes — all</label></div></div>
+            <div class="f"><label class="fl">Vendor / Supplier Name(s)</label><input type="text" name="vendor_names" placeholder="Primary supplier(s)"></div>
+            <div class="f"><label class="fl">Country of Origin</label><select name="vendor_country"><option value="">Select</option><option>United States</option><option>China</option><option>India</option><option>Canada</option><option>Mexico</option><option>EU</option><option>Other</option></select></div>
+            <div class="f sf"><label class="fl">Product Categories <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="prod_cat" value="Candles/Open Flame"> Candles / Open Flame</label><label><input type="checkbox" name="prod_cat" value="Fragrance/Oils"> Fragrance / Oils</label><label><input type="checkbox" name="prod_cat" value="Skincare/Topical"> Skincare / Topical</label><label><input type="checkbox" name="prod_cat" value="Ingestible"> Ingestible</label><label><input type="checkbox" name="prod_cat" value="Home Décor"> Home Décor</label><label><input type="checkbox" name="prod_cat" value="Apparel"> Apparel</label><label><input type="checkbox" name="prod_cat" value="Electronics"> Electronics</label><label><input type="checkbox" name="prod_cat" value="Other"> Other</label></div></div>
+            <div class="f sf"><label class="fl">Sales Channels <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="sales_ch" value="Direct to clients"> Direct to clients</label><label><input type="checkbox" name="sales_ch" value="Own online shop"> Own online shop</label><label><input type="checkbox" name="sales_ch" value="Marketplace"> Marketplace (Etsy/Amazon)</label><label><input type="checkbox" name="sales_ch" value="Retail/consignment"> Retail / consignment</label><label><input type="checkbox" name="sales_ch" value="Wholesale"> Wholesale</label><label><input type="checkbox" name="sales_ch" value="Pop-up/events"> Pop-up / events</label></div></div>
+            <div class="f"><label class="fl">Product Revenue (Annual)</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="prod_rev" placeholder="0" min="0"></div></div>
+            <div class="f"><label class="fl">Inventory Value</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="inv_val" placeholder="0" min="0"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Professional (conditional) -->
+      <div class="panel" data-pol="professional" id="sec_prof">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Professional Services</div><div class="psub">Services, client types, and professional scope</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Describe Your Professional Services <span class="r">✦</span></label><textarea name="prof_svcs" placeholder="What services do you provide? What do clients hire you for?" required></textarea></div>
+            <div class="f s2"><label class="fl">Industries / Client Types Served</label><input type="text" name="client_ind" placeholder="e.g. Healthcare, Real estate, Finance, General consumer..."></div>
+            <div class="f"><label class="fl">Active Clients (approx.)</label><input type="number" name="active_clients" placeholder="0" min="0"></div>
+            <div class="f"><label class="fl">Largest Contract Value</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="largest_contract" placeholder="0" min="0"></div></div>
+            <div class="f sf"><label class="fl">Do you use written contracts with clients?</label><div class="rr"><label><input type="radio" name="uses_contracts" value="Yes — always"> Always</label><label><input type="radio" name="uses_contracts" value="Sometimes"> Sometimes</label><label><input type="radio" name="uses_contracts" value="No"> No</label></div></div>
+            <div class="f s2"><label class="fl">Licenses / Certifications</label><input type="text" name="licenses" placeholder="e.g. Licensed Realtor, PE, CPA, LCSW..."></div>
+            <div class="f"><label class="fl">Professional Revenue</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="prof_rev" placeholder="0" min="0"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Contractor (conditional) -->
+      <div class="panel" data-pol="contractor" id="sec_contr">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Contractor / Trades</div><div class="psub">Work types, project values, and subcontractors</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Scope of Work <span class="r">✦</span></label><textarea name="trade_desc" placeholder="What work do you perform? Residential, commercial, industrial? What materials?" required></textarea></div>
+            <div class="f sf"><label class="fl">Work Categories <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="trade_cat" value="Residential remodel"> Residential remodel</label><label><input type="checkbox" name="trade_cat" value="New construction"> New construction</label><label><input type="checkbox" name="trade_cat" value="Commercial"> Commercial</label><label><input type="checkbox" name="trade_cat" value="Roofing"> Roofing</label><label><input type="checkbox" name="trade_cat" value="Electrical"> Electrical</label><label><input type="checkbox" name="trade_cat" value="Plumbing"> Plumbing</label><label><input type="checkbox" name="trade_cat" value="HVAC"> HVAC</label><label><input type="checkbox" name="trade_cat" value="Landscaping/Excavation"> Landscaping / Excavation</label><label><input type="checkbox" name="trade_cat" value="Painting/Flooring"> Painting / Flooring</label><label><input type="checkbox" name="trade_cat" value="General contracting"> General contracting</label></div></div>
+            <div class="f"><label class="fl">Largest Single Project</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="largest_proj" placeholder="0" min="0"></div></div>
+            <div class="f"><label class="fl">Annual Subcontractor Cost</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="sub_cost" placeholder="0" min="0"></div></div>
+            <div class="f sf"><label class="fl">Do subs carry their own liability?</label><div class="rr"><label><input type="radio" name="subs_ins" value="Yes — always"> Always</label><label><input type="radio" name="subs_ins" value="Sometimes"> Sometimes</label><label><input type="radio" name="subs_ins" value="No"> No</label><label><input type="radio" name="subs_ins" value="No subs"> No subs</label></div></div>
+            <div class="f"><label class="fl">Tools / Equipment Value</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="tools_val" placeholder="0" min="0"></div></div>
+            <div class="f"><label class="fl">Work at heights over 15 ft?</label><div class="rr"><label><input type="radio" name="heights" value="Yes"> Yes</label><label><input type="radio" name="heights" value="No"> No</label></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Cyber (conditional) -->
+      <div class="panel" data-pol="cyber" id="sec_cyber">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Cyber & Technology Profile</div><div class="psub">Data handling, online operations, and security</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Data You Collect / Store <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="data_types" value="Customer names/contact"> Customer contact info</label><label><input type="checkbox" name="data_types" value="Payment card data"> Payment card data</label><label><input type="checkbox" name="data_types" value="Health/medical"> Health / medical info</label><label><input type="checkbox" name="data_types" value="SSN/financial"> SSN / financial info</label><label><input type="checkbox" name="data_types" value="Employee records"> Employee records</label><label><input type="checkbox" name="data_types" value="None significant"> None significant</label></div></div>
+            <div class="f"><label class="fl">Approx. Customer Records</label><select name="records_count"><option value="">Select</option><option>Under 500</option><option>500–5,000</option><option>5,000–50,000</option><option>50,000+</option></select></div>
+            <div class="f"><label class="fl">Payment Processor</label><select name="pay_proc"><option value="">Select</option><option>Stripe</option><option>PayPal</option><option>Square</option><option>Shopify Payments</option><option>Other</option><option>None</option></select></div>
+            <div class="f sf"><label class="fl">Security Measures in Place <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="security" value="MFA"> Multi-factor authentication</label><label><input type="checkbox" name="security" value="Backups"> Regular data backups</label><label><input type="checkbox" name="security" value="Antivirus"> Antivirus / endpoint protection</label><label><input type="checkbox" name="security" value="Security training"> Staff security training</label><label><input type="checkbox" name="security" value="None"> None currently</label></div></div>
+            <div class="f sf"><label class="fl">Prior cyber incident or breach in last 3 years?</label><div class="rr"><label><input type="radio" name="prior_breach" value="No"> No</label><label><input type="radio" name="prior_breach" value="Yes"> Yes</label><label><input type="radio" name="prior_breach" value="Unsure"> Unsure</label></div></div>
+            <div class="f"><label class="fl">Desired Limit</label><select name="cyber_limit"><option value="">Select</option><option>$250,000</option><option>$500,000</option><option>$1,000,000</option><option>$2,000,000+</option><option>Unsure</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Commercial Auto (conditional) -->
+      <div class="panel" data-pol="commercial_auto" id="sec_auto">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Commercial Auto</div><div class="psub">Vehicles, drivers, and usage</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Vehicle Types <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="veh_types" value="Passenger"> Passenger vehicle</label><label><input type="checkbox" name="veh_types" value="Pickup/van"> Pickup / van</label><label><input type="checkbox" name="veh_types" value="Box truck"> Box truck</label><label><input type="checkbox" name="veh_types" value="Heavy truck"> Heavy truck / semi</label><label><input type="checkbox" name="veh_types" value="Employee personal (HNOA)"> Employee personal (HNOA)</label><label><input type="checkbox" name="veh_types" value="Rented/hired"> Rented / hired</label></div></div>
+            <div class="f"><label class="fl">Number of Vehicles</label><input type="number" name="num_veh" placeholder="0" min="0"></div>
+            <div class="f"><label class="fl">Number of Drivers</label><input type="number" name="num_drivers" placeholder="0" min="0"></div>
+            <div class="f sf"><label class="fl">Primary Vehicle Use</label><div class="rr"><label><input type="radio" name="veh_use" value="Job sites"> Transport to job sites</label><label><input type="radio" name="veh_use" value="Delivery"> Delivery of goods</label><label><input type="radio" name="veh_use" value="Client visits"> Client visits</label><label><input type="radio" name="veh_use" value="Equipment hauling"> Hauling equipment</label><label><input type="radio" name="veh_use" value="Mixed"> Mixed</label></div></div>
+            <div class="f"><label class="fl">Annual Miles (per vehicle)</label><input type="number" name="annual_miles" placeholder="0" min="0"></div>
+            <div class="f"><label class="fl">Drivers Under Age 25?</label><div class="rr"><label><input type="radio" name="young_drivers" value="Yes"> Yes</label><label><input type="radio" name="young_drivers" value="No"> No</label></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §3 Workers Comp (conditional) -->
+      <div class="panel" data-pol="workers_comp" id="sec_wc">
+        <div class="ph"><div class="pnum">3</div><div><div class="ptitle">Workers' Compensation</div><div class="psub">Employee classifications and payroll</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f"><label class="fl">Total Annual Payroll</label><div class="pfx"><span class="pfx-s">$</span><input type="number" name="payroll" placeholder="0" min="0"></div></div>
+            <div class="f"><label class="fl">Total Employees</label><input type="number" name="total_emp" placeholder="0" min="0"></div>
+            <div class="f sf"><label class="fl">Employee Classifications</label><textarea name="emp_class" placeholder="e.g. 3 office staff, 5 field technicians, 2 drivers — include brief job descriptions."></textarea></div>
+            <div class="f sf"><label class="fl">Work Environment <span class="h">Check all that apply</span></label><div class="cr"><label><input type="checkbox" name="work_env" value="Office/clerical"> Office / clerical</label><label><input type="checkbox" name="work_env" value="Retail"> Retail</label><label><input type="checkbox" name="work_env" value="Warehouse/labor"> Warehouse / labor</label><label><input type="checkbox" name="work_env" value="Construction"> Construction / field</label><label><input type="checkbox" name="work_env" value="Driving"> Driving</label><label><input type="checkbox" name="work_env" value="Hazmat"> Hazardous materials</label></div></div>
+            <div class="f sf"><label class="fl">Prior WC claims in last 3 years?</label><div class="rr"><label><input type="radio" name="prior_wc" value="No"> No</label><label><input type="radio" name="prior_wc" value="Yes — one"> Yes — one</label><label><input type="radio" name="prior_wc" value="Yes — multiple"> Yes — multiple</label></div></div>
+            <div class="f s2"><label class="fl">Current WC Carrier / Experience Mod</label><input type="text" name="wc_current" placeholder="Carrier and/or e-mod factor"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §4 Online (general + products) -->
+      <div class="panel" data-pol="general products" id="sec_online">
+        <div class="ph"><div class="pnum">4</div><div><div class="ptitle">Online Presence</div><div class="psub">Website, e-commerce, and digital exposure</div></div></div>
+        <div class="pb">
+          <div class="fg">
+            <div class="f sf"><label class="fl">Do you have a website?</label><div class="rr"><label><input type="radio" name="has_web" value="Yes" onclick="document.getElementById('webF').style.display='contents'"> Yes</label><label><input type="radio" name="has_web" value="No" onclick="document.getElementById('webF').style.display='none'"> No</label><label><input type="radio" name="has_web" value="In development" onclick="document.getElementById('webF').style.display='none'"> In development</label></div></div>
+            <div id="webF" style="display:none;grid-column:1/-1;">
+              <div class="fg" style="margin-top:10px;">
+                <div class="f"><label class="fl">Website URL</label><input type="url" name="web_url" placeholder="https://..."></div>
+                <div class="f"><label class="fl">E-Commerce Platform</label><select name="ecomm"><option value="">Select</option><option>Shopify</option><option>WooCommerce</option><option>Squarespace</option><option>Wix</option><option>Etsy</option><option>Other</option><option>None</option></select></div>
+                <div class="f"><label class="fl">Payment Processor</label><select name="pay_proc2"><option value="">Select</option><option>Stripe</option><option>PayPal</option><option>Square</option><option>Shopify Payments</option><option>Other</option></select></div>
+                <div class="f"><label class="fl">Monthly Transactions</label><select name="monthly_tx"><option value="">Select</option><option>Under 10</option><option>10–50</option><option>51–200</option><option>200+</option></select></div>
+              </div>
+            </div>
+            <div class="f sf"><label class="fl">Interested in Cyber Coverage?</label><div class="rr"><label><input type="radio" name="wants_cyber" value="Yes — quote"> Yes — please quote</label><label><input type="radio" name="wants_cyber" value="Maybe"> Maybe — explain options</label><label><input type="radio" name="wants_cyber" value="No"> No</label></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §5 Loss History -->
+      <div class="panel" id="sec_loss">
+        <div class="ph"><div class="pnum" id="lossNum">5</div><div><div class="ptitle">Loss History</div><div class="psub">Claims and incidents from the past 5 years</div></div></div>
+        <div class="pb">
+          <div class="f" style="margin-bottom:16px">
+            <label class="fl">Any claims or losses in the past 5 years? <span class="r">✦</span></label>
+            <div class="rr" style="margin-top:6px">
+              <label><input type="radio" name="has_losses" value="No" required onclick="document.getElementById('lossT').style.display='none';document.getElementById('noLossMsg').style.display='flex'"> No claims</label>
+              <label><input type="radio" name="has_losses" value="Yes" onclick="document.getElementById('lossT').style.display='block';document.getElementById('noLossMsg').style.display='none'"> Yes — one or more</label>
+            </div>
+          </div>
+          <div id="noLossMsg" style="display:none;align-items:center;gap:8px;font-size:13px;color:var(--green);background:var(--green-pale);border:1px solid #B2D8C0;padding:11px 15px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            No losses to report.
+          </div>
+          <div id="lossT" style="display:none;">
+            <table class="ltbl"><thead><tr><th>Year</th><th>Type</th><th>Description</th><th>Amount ($)</th><th>Status</th><th></th></tr></thead>
+            <tbody id="lBody"><tr>
+              <td><input type="number" name="ly[]" placeholder="2023" min="2019" max="2030"></td>
+              <td><select name="lt[]"><option value="">Type</option><option>GL</option><option>Products</option><option>Property</option><option>E&O</option><option>Cyber</option><option>WC</option><option>Auto</option><option>Other</option></select></td>
+              <td><input type="text" name="ld[]" placeholder="Description"></td>
+              <td><input type="number" name="la[]" placeholder="0" min="0"></td>
+              <td><select name="ls[]"><option value="">Status</option><option>Closed</option><option>Open</option><option>Pending</option></select></td>
+              <td><button type="button" class="rm-row" onclick="rmLoss(this)">×</button></td>
+            </tr></tbody></table>
+            <button type="button" class="add-row-btn" onclick="addLoss()">+ Add Claim</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- §6 Notes -->
+      <div class="panel" id="sec_notes">
+        <div class="ph"><div class="pnum" id="notesNum">6</div><div><div class="ptitle">Additional Notes</div><div class="psub">Questions, concerns, or anything your agent should know</div></div></div>
+        <div class="pb">
+          <div class="fg1">
+            <div class="f"><label class="fl">Coverage Questions or Concerns</label><textarea name="cov_q" placeholder="Ask anything — exclusions, limits, bundling, endorsements, certificates of insurance..."></textarea></div>
+            <div class="f"><label class="fl">Additional Context</label><textarea name="add_notes" placeholder="Upcoming changes, new locations, seasonal operations, special circumstances..."></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="sub-wrap">
+        <p class="sub-note">Submitting will send your completed application to <strong>Bill McDonough</strong> at villaNOVA Insurance Partners. This is not a binding insurance application — your agent will follow up to finalize coverage.</p>
+        <div class="cert-row">
+          <input type="checkbox" id="certify" required>
+          <span>I certify that the information provided is accurate and complete to the best of my knowledge. I understand that misrepresentation may affect coverage.</span>
+        </div>
+        <div class="err-banner" id="errBanner">Please complete all required fields and check the certification box.</div>
+        <button type="submit" class="sub-btn">
+          Submit to villaNOVA
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Final success -->
+    <div class="final-success" id="finalSuccess" style="display:none;">
+      <div class="suc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h2>Application Submitted</h2>
+      <p>Your completed application has been sent to Bill McDonough at villaNOVA Insurance Partners. Expect a follow-up within 1–2 business days.</p>
+      <div class="suc-info">
+        <div><strong>Agent:</strong> Bill McDonough</div>
+        <div><strong>Direct:</strong> 484-552-3489</div>
+        <div><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="abc9c2c7c7ebc5c4ddcac2c5d8ded9cac5c8cedbcad9dfc5ced9d885c8c4c6">[email&#160;protected]</a></div>
+        <div><strong>Office:</strong> 484-580-6661 ext. 204</div>
+      </div>
+    </div>
+  </div>
+</div><!-- end appScreen -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════════════════════════
+// INTAKE DATA
+// ══════════════════════════════════════════════════════════════
+const questions = [
+  { id:'biz_name',      type:'text',  text:"What's your business name?",            hint:"Legal name or DBA — whichever you go by.", placeholder:"Business name", required:true },
+  { id:'contact_name',  type:'text',  text:"Your name?",                             hint:"We'll use this to personalize your application.", placeholder:"Your full name", required:true },
+  { id:'contact_email', type:'email', text:"Best email address?",                    hint:"Your agent will follow up here.", placeholder:"you@example.com", required:true },
+  { id:'contact_phone', type:'text',  text:"Phone number?",                          hint:"Optional — helpful for a quick follow-up call.", placeholder:"(XXX) XXX-XXXX", required:false },
+  { id:'biz_type',      type:'single',text:"What best describes your business?",     hint:"Pick the closest match.",
+    options:[
+      {value:'service',         icon:'🤝', label:'Service / Consulting',    desc:'Design, consulting, coaching, IT, etc.'},
+      {value:'contractor',      icon:'🔧', label:'Contractor / Trades',     desc:'Construction, electrical, plumbing, landscaping, etc.'},
+      {value:'retail_product',  icon:'📦', label:'Retail / Products',       desc:'You sell physical goods — in-person, online, or both.'},
+      {value:'food_bev',        icon:'🍽️', label:'Food & Beverage',         desc:'Restaurant, catering, food production, or distribution.'},
+      {value:'healthcare',      icon:'🏥', label:'Healthcare / Wellness',   desc:'Medical, therapy, fitness, spa, or wellness.'},
+      {value:'real_estate',     icon:'🏠', label:'Real Estate / Property',  desc:'Agent, broker, property manager, investor, or stager.'},
+      {value:'tech',            icon:'💻', label:'Technology / Software',   desc:'SaaS, app dev, IT services, or digital agency.'},
+      {value:'event',           icon:'🎉', label:'Events / Entertainment',  desc:'Event planning, photography, music, or entertainment.'},
+      {value:'nonprofit',       icon:'🌱', label:'Nonprofit / Association', desc:'Charitable organization, club, or association.'},
+      {value:'other',           icon:'⚡', label:'Something Else',          desc:"Doesn't fit the above categories."}
+    ]
+  },
+  { id:'location_type', type:'single', text:"Where does your business primarily operate?",
+    options:[
+      {value:'home',       icon:'🏡', label:'Home-based',           desc:'I work from home.'},
+      {value:'office',     icon:'🏢', label:'Office / Studio',      desc:'I lease or own a commercial space.'},
+      {value:'client_site',icon:'📍', label:'At client locations',  desc:'I travel to clients.'},
+      {value:'storefront', icon:'🏪', label:'Retail storefront',    desc:'Customers come to me.'},
+      {value:'online_only',icon:'🌐', label:'Online only',          desc:'Entirely remote or e-commerce.'},
+      {value:'mixed',      icon:'🔀', label:'Multiple / mixed',     desc:'Combination of the above.'}
+    ]
+  },
+  { id:'employees',  type:'single', text:"How many people work in your business?",  hint:"Include yourself, employees, and regular contractors.",
+    options:[
+      {value:'solo',   icon:'👤', label:'Just me',        desc:'Solo / owner-operator'},
+      {value:'2_5',    icon:'👥', label:'2–5 people',     desc:'Small team'},
+      {value:'6_20',   icon:'🏃', label:'6–20 people',   desc:'Growing team'},
+      {value:'21_plus',icon:'🏗️', label:'21 or more',    desc:'Larger operation'}
+    ]
+  },
+  { id:'revenue',    type:'single', text:"Approximate annual gross revenue?",        hint:"Estimate is fine.",
+    options:[
+      {value:'under_50k', label:'Under $50,000',  desc:'Startup or part-time'},
+      {value:'50_250k',   label:'$50K – $250K',   desc:'Small business'},
+      {value:'250_1m',    label:'$250K – $1M',    desc:'Established business'},
+      {value:'1m_5m',     label:'$1M – $5M',      desc:'Mid-size business'},
+      {value:'over_5m',   label:'Over $5M',       desc:'Larger operation'}
+    ]
+  },
+  { id:'existing',   type:'multi',  text:"Current business insurance?",              hint:"Select what you already have, or none.",
+    options:[
+      {value:'gl',           label:'General Liability'},
+      {value:'bop',          label:'BOP'},
+      {value:'professional', label:'Professional / E&O'},
+      {value:'workers_comp', label:"Workers' Comp"},
+      {value:'commercial_auto',label:'Commercial Auto'},
+      {value:'cyber',        label:'Cyber'},
+      {value:'property',     label:'Commercial Property'},
+      {value:'none',         label:'None — starting fresh'}
+    ]
+  },
+  { id:'needs',      type:'multi',  text:"What are you looking to get coverage for?", hint:"Select all that apply.",
+    options:[
+      {value:'new_policy',       label:'New policy from scratch'},
+      {value:'review_existing',  label:'Review / update existing coverage'},
+      {value:'adding_operations',label:'Adding new products or services'},
+      {value:'new_location',     label:'Opening a new location'},
+      {value:'new_employees',    label:'Hiring employees / contractors'},
+      {value:'online_sales',     label:'Starting or growing online sales'},
+      {value:'contract_req',     label:'Need proof of insurance for a contract'},
+      {value:'not_sure',         label:'Not sure — need guidance'}
+    ]
+  },
+  { id:'special_notes', type:'textarea', text:"Anything your agent should know?", hint:"Optional — special circumstances, specific questions, recent changes.", placeholder:"e.g. Launching a new product line, adding a DBA, need a certificate for a contract...", required:false }
+];
+
+const TOTAL = questions.length;
+let qIdx = 0;
+let answers = {};
+
+function renderDots() {
+  const c = document.getElementById('intakeDots');
+  c.innerHTML = '';
+  questions.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===qIdx?' active':i<qIdx?' done':'');
+    c.appendChild(d);
+  });
+}
+
+function updateIntakeProg() {
+  document.getElementById('intakeProg').style.width = (qIdx/TOTAL*100)+'%';
+  renderDots();
+}
+
+function renderQ() {
+  const q = questions[qIdx];
+  const saved = answers[q.id];
+  let optHTML = '';
+
+  if (q.type==='single') {
+    const cols = q.options.length >= 6 ? 'two' : '';
+    optHTML = `<div class="opts ${cols}" id="og">`+q.options.map(o=>`
+      <div class="opt${saved===o.value?' sel':''}" data-v="${o.value}" onclick="selSingle('${q.id}','${o.value}',this)">
+        ${o.icon?`<div class="opt-icon">${o.icon}</div>`:''}
+        <div><div class="opt-lbl">${o.label}</div>${o.desc?`<div class="opt-dsc">${o.desc}</div>`:''}</div>
+        <div class="chk">${saved===o.value?'✓':''}</div>
+      </div>`).join('')+`</div>`;
+  } else if (q.type==='multi') {
+    const sa = saved||[];
+    optHTML = `<div class="multi-badge">✓ Select all that apply</div>
+      <div class="opts two" id="og">`+q.options.map(o=>`
+      <div class="opt${sa.includes(o.value)?' sel':''}" data-v="${o.value}" onclick="togMulti('${q.id}','${o.value}',this)">
+        <div><div class="opt-lbl">${o.label}</div>${o.desc?`<div class="opt-dsc">${o.desc}</div>`:''}</div>
+        <div class="chk">${sa.includes(o.value)?'✓':''}</div>
+      </div>`).join('')+`</div>`;
+  } else if (q.type==='textarea') {
+    optHTML = `<textarea class="q-input" id="qi" rows="4" placeholder="${q.placeholder||''}" style="resize:vertical;min-height:90px;line-height:1.6;">${saved||''}</textarea>`;
+  } else {
+    optHTML = `<input type="${q.type}" class="q-input" id="qi" placeholder="${q.placeholder||''}" value="${saved||''}" onkeydown="if(event.key==='Enter'){event.preventDefault();nextQ();}">`;
+  }
+
+  const isLast = qIdx===TOTAL-1;
+  document.getElementById('qMain').innerHTML = `
+    <div class="q-wrap">
+      <div class="q-num">Question ${qIdx+1} of ${TOTAL}</div>
+      <div class="q-text">${q.text}</div>
+      ${q.hint?`<div class="q-hint">${q.hint}</div>`:''}
+      ${optHTML}
+      <div class="val-msg" id="vm">Please answer this question to continue.</div>
+      <div class="nav-row">
+        ${qIdx>0?`<button class="btn-back" onclick="prevQ()">← Back</button>`:'<div></div>'}
+        ${isLast
+          ? `<button class="btn-next" onclick="submitIntake()" style="background:var(--green);">Build My Application →</button>`
+          : `<button class="btn-next" onclick="nextQ()">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>`
+        }
+      </div>
+    </div>`;
+
+  updateIntakeProg();
+  const inp = document.getElementById('qi');
+  if (inp) setTimeout(()=>inp.focus(),200);
+}
+
+function selSingle(id,val,el) {
+  answers[id]=val;
+  document.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.querySelector('.chk').textContent='';});
+  el.classList.add('sel'); el.querySelector('.chk').textContent='✓';
+  setTimeout(()=>nextQ(),260);
+}
+
+function togMulti(id,val,el) {
+  if(!answers[id]) answers[id]=[];
+  const a = answers[id];
+  if(val==='none'){ answers[id]=a.includes('none')?[]:['none']; document.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.querySelector('.chk').textContent='';}); if(!a.includes('none')){el.classList.add('sel');el.querySelector('.chk').textContent='✓';} return; }
+  const ni=a.indexOf('none'); if(ni>-1){a.splice(ni,1);document.querySelectorAll('[data-v="none"]').forEach(o=>{o.classList.remove('sel');o.querySelector('.chk').textContent='';}); }
+  const i=a.indexOf(val); if(i>-1){a.splice(i,1);el.classList.remove('sel');el.querySelector('.chk').textContent='';}else{a.push(val);el.classList.add('sel');el.querySelector('.chk').textContent='✓';}
+}
+
+function getInput() { const i=document.getElementById('qi'); return i?i.value.trim():null; }
+
+function validate() {
+  const q=questions[qIdx];
+  if(q.required===false) return true;
+  if(q.type==='single') return !!answers[q.id];
+  if(q.type==='multi')  return answers[q.id]&&answers[q.id].length>0;
+  const v=getInput(); if(v) answers[q.id]=v; return !!v;
+}
+
+function saveText() { const q=questions[qIdx]; if(['text','email','textarea'].includes(q.type)){const v=getInput();if(v)answers[q.id]=v;} }
+
+function nextQ() { saveText(); if(!validate()){document.getElementById('vm').style.display='block';return;} if(qIdx<TOTAL-1){qIdx++;renderQ();} }
+function prevQ() { saveText(); if(qIdx>0){qIdx--;renderQ();} }
+
+// ══ TRANSITION & POLICY MAPPING ══════════════════════════
+const policyMap = {
+  service:'professional', contractor:'contractor', retail_product:'products',
+  food_bev:'products', healthcare:'professional', real_estate:'professional',
+  tech:'cyber', event:'general', nonprofit:'general', other:'general'
+};
+
+const needsMap = {
+  new_employees:'workers_comp', online_sales:'products', adding_operations:'products'
+};
+
+const policyTitles = {
+  general:'General Liability / BOP Application', products:'Products & Retail Liability Application',
+  professional:'Professional Liability / E&O Application', contractor:'Contractor & Trades Application',
+  cyber:'Cyber Liability Application', commercial_auto:'Commercial Auto Application', workers_comp:"Workers' Compensation Application"
+};
+
+function determinePolicyType() {
+  const bt = answers.biz_type;
+  const needs = answers.needs||[];
+  // Check needs first for overrides
+  for(const [n,p] of Object.entries(needsMap)){if(needs.includes(n)) return p;}
+  return policyMap[bt]||'general';
+}
+
+function btLabel(v){ const m={service:'Service/Consulting',contractor:'Contractor/Trades',retail_product:'Retail/Products',food_bev:'Food & Beverage',healthcare:'Healthcare/Wellness',real_estate:'Real Estate',tech:'Technology',event:'Events/Entertainment',nonprofit:'Nonprofit',other:'Other'}; return m[v]||v; }
+function revLabel(v){ const m={under_50k:'<$50K','50_250k':'$50K–$250K','250_1m':'$250K–$1M','1m_5m':'$1M–$5M',over_5m:'>$5M'}; return m[v]||v; }
+function empLabel(v){ const m={solo:'Solo','2_5':'2–5 people','6_20':'6–20 people','21_plus':'21+ people'}; return m[v]||v; }
+
+function submitIntake() {
+  saveText();
+  if(qIdx===TOTAL-1 && questions[qIdx].required===false){/* ok */}
+
+  const pol = determinePolicyType();
+
+  // Show transition
+  document.getElementById('intakeScreen').classList.remove('active');
+  document.getElementById('transitionScreen').classList.add('active');
+  document.getElementById('phase1tab').className='phase-tab done';
+  document.getElementById('phase2tab').className='phase-tab active';
+
+  document.getElementById('transitionSub').textContent = `Based on your profile, we're setting up a ${policyTitles[pol]}...`;
+
+  const pills = document.getElementById('transitionPills');
+  const chips = [
+    {label:btLabel(answers.biz_type), hi:true},
+    {label:empLabel(answers.employees)},
+    {label:revLabel(answers.revenue)},
+    {label:policyTitles[pol], hi:true}
+  ];
+  pills.innerHTML = chips.filter(c=>c.label).map(c=>`<div class="profile-pill${c.hi?' highlight':''}">${c.label}</div>`).join('');
+
+  setTimeout(()=>{
+    // Move to app screen
+    document.getElementById('transitionScreen').classList.remove('active');
+    document.getElementById('appScreen').classList.add('active');
+
+    // Configure app
+    configureApp(pol);
+    prefillFromIntake();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }, 2200);
+}
+
+// ══ APP CONFIGURATION ═════════════════════════════════
+function configureApp(pol) {
+  currentPolicy = pol;
+
+  document.getElementById('appPolicyLabel').textContent = policyTitles[pol];
+  document.getElementById('appFormTitle').textContent = policyTitles[pol];
+
+  const descs = {
+    general:'For businesses seeking a BOP or standalone General Liability coverage.',
+    products:'For businesses that sell, distribute, or private-label physical products.',
+    professional:'For consultants, designers, and service professionals.',
+    contractor:'For contractors and tradespeople of any size.',
+    cyber:'For businesses that collect data, process payments, or operate online.',
+    commercial_auto:'For businesses with company vehicles or employees who drive for work.',
+    workers_comp:"For businesses with employees needing Workers' Compensation coverage."
+  };
+  document.getElementById('appFormDesc').innerHTML = (descs[pol]||'') + ' Fields marked <span style="color:var(--gold);font-weight:600">✦</span> are required.';
+
+  // Show/hide conditional panels
+  document.querySelectorAll('.panel[data-pol]').forEach(p=>{
+    const pols = p.getAttribute('data-pol').split(' ');
+    p.classList.toggle('vis', pols.includes(pol));
+  });
+
+  // Online panel for general + products
+  const op = document.getElementById('sec_online');
+  if(op) op.classList.toggle('vis', ['general','products'].includes(pol));
+
+  // Profile summary bar
+  const bar = document.getElementById('profileSummaryBar');
+  const chips = [
+    {label:btLabel(answers.biz_type), gold:true},
+    {label:empLabel(answers.employees)},
+    {label:revLabel(answers.revenue)},
+    ...(answers.biz_name?[{label:answers.biz_name}]:[])
+  ];
+  bar.innerHTML = '<span class="profile-summary-label">Your Profile:</span>' +
+    chips.filter(c=>c.label).map(c=>`<span class="profile-chip${c.gold?' gold':''}">${c.label}</span>`).join('');
+
+  updateAppProg();
+}
+
+function prefillFromIntake() {
+  const form = document.getElementById('appForm');
+  // Pre-fill known fields
+  if(answers.contact_name)  { const f=form.querySelector('[name=contact_name]'); if(f) f.value=answers.contact_name; }
+  if(answers.contact_email) { const f=form.querySelector('[name=contact_email]'); if(f) f.value=answers.contact_email; }
+  if(answers.contact_phone) { const f=form.querySelector('[name=contact_phone]'); if(f) f.value=answers.contact_phone; }
+  if(answers.biz_name)      { const f=form.querySelector('[name=legal_name]'); if(f) f.value=answers.biz_name; }
+  // Note the pre-fill
+  const note = form.querySelector('[name=add_notes]');
+  if(note && answers.special_notes) note.value = answers.special_notes;
+}
+
+// ══ APP PROGRESS ══════════════════════════════════════
+function updateAppProg() {
+  const inner = document.getElementById('appProgInner');
+  inner.innerHTML = '';
+  const panels = [...document.querySelectorAll('#appScreen .panel:not([data-pol]):not(.hidden), #appScreen .panel[data-pol].vis')];
+  const labels = ['Contact','Operations','Details','Online','Losses','Notes'];
+  const sy = window.scrollY + 140;
+  panels.forEach((p,i)=>{
+    const s = document.createElement('div');
+    const top=p.offsetTop, bot=top+p.offsetHeight;
+    s.className='app-prog-step'+(sy>=top&&sy<bot?' active':sy>=bot?' done':'');
+    s.textContent=labels[i]||`Step ${i+1}`;
+    s.onclick=()=>p.scrollIntoView({behavior:'smooth',block:'start'});
+    inner.appendChild(s);
+  });
+}
+window.addEventListener('scroll', updateAppProg);
+
+// ══ LOSS TABLE ════════════════════════════════════════
+function addLoss(){
+  const tb=document.getElementById('lBody');
+  const r=tb.rows[0].cloneNode(true);
+  r.querySelectorAll('input').forEach(i=>i.value='');
+  r.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+  tb.appendChild(r);
+}
+function rmLoss(btn){
+  const tb=document.getElementById('lBody');
+  if(tb.rows.length>1) btn.closest('tr').remove();
+}
+
+// ══ APP SUBMIT ════════════════════════════════════════
+let currentPolicy = 'general';
+
+function collectApp() {
+  const form=document.getElementById('appForm');
+  const d={};
+  form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea').forEach(el=>{if(el.name&&el.value)d[el.name]=el.value;});
+  ['prod_cat','sales_ch','data_types','security','trade_cat','veh_types','work_env'].forEach(n=>{
+    const v=[...form.querySelectorAll(`input[name="${n}"]:checked`)].map(c=>c.value);
+    if(v.length) d[n]=v.join(', ');
+  });
+  form.querySelectorAll('input[type=radio]:checked').forEach(r=>{if(r.name)d[r.name]=r.value;});
+  return d;
+}
+
+function buildEmail(d) {
+  const f=v=>v||'—';
+  const c=v=>v?'$'+Number(v).toLocaleString():'—';
+  return `INSURANCE APPLICATION — villaNOVA Insurance Partners
+Policy Type: ${policyTitles[currentPolicy]}
+================================================================
+INTAKE PROFILE (from Quick Assessment)
+Business Type: ${btLabel(answers.biz_type)} | Team: ${empLabel(answers.employees)} | Revenue: ${revLabel(answers.revenue)}
+Existing Coverage: ${(answers.existing||[]).join(', ')||'None'}
+Coverage Goals: ${(answers.needs||[]).join(', ')||'Not specified'}
+================================================================
+SECTION 1: BUSINESS & CONTACT
+Legal Name: ${f(d.legal_name)} | DBA: ${f(d.dba_name)}
+Entity: ${f(d.entity_type)} | State: ${f(d.state_formed)} | Est: ${f(d.year_est)} | EIN: ${f(d.ein)}
+Address: ${f(d.address)}, ${f(d.city)}, ${f(d.state)} ${f(d.zip)}
+Contact: ${f(d.contact_name)} — ${f(d.contact_title)} | Phone: ${f(d.contact_phone)} | Email: ${f(d.contact_email)}
+Effective: ${f(d.eff_date)} | Current Carrier: ${f(d.current_carrier)}
+================================================================
+SECTION 2: OPERATIONS
+${f(d.ops_desc)}
+Location: ${f(d.loc_type)} | FT: ${f(d.ft_emp)} | PT/Contract: ${f(d.pt_emp)}
+States: ${f(d.states_ops)} | Revenue: ${c(d.total_rev)}
+================================================================
+SECTION 3: POLICY-SPECIFIC
+${[
+  d.prod_desc?`Products: ${d.prod_desc}`:'',
+  d.manufactures?`Manufactures: ${d.manufactures}`:'',
+  d.imports?`Imports: ${d.imports}`:'',
+  d.vendor_names?`Vendor: ${d.vendor_names} (${d.vendor_country||'—'})`:'',
+  d.prod_cat?`Categories: ${d.prod_cat}`:'',
+  d.sales_ch?`Sales Channels: ${d.sales_ch}`:'',
+  d.prod_rev?`Product Rev: ${c(d.prod_rev)}`:'',
+  d.inv_val?`Inventory: ${c(d.inv_val)}`:'',
+  d.prof_svcs?`Services: ${d.prof_svcs}`:'',
+  d.client_ind?`Client Industries: ${d.client_ind}`:'',
+  d.licenses?`Licenses: ${d.licenses}`:'',
+  d.trade_desc?`Trade Work: ${d.trade_desc}`:'',
+  d.trade_cat?`Trade Categories: ${d.trade_cat}`:'',
+  d.data_types?`Data Types: ${d.data_types}`:'',
+  d.security?`Security: ${d.security}`:'',
+  d.veh_types?`Vehicles: ${d.veh_types}`:'',
+  d.payroll?`Payroll: ${c(d.payroll)}`:'',
+  d.emp_class?`Classifications: ${d.emp_class}`:''
+].filter(Boolean).join('\n')||'—'}
+================================================================
+ONLINE PRESENCE
+Website: ${f(d.has_web)} ${d.web_url?'— '+d.web_url:''}
+Platform: ${f(d.ecomm)} | Processor: ${f(d.pay_proc2)} | Tx/mo: ${f(d.monthly_tx)}
+Cyber interest: ${f(d.wants_cyber)}
+================================================================
+LOSS HISTORY: ${f(d.has_losses)}
+================================================================
+NOTES
+${f(d.cov_q)}
+${f(d.add_notes)}
+================================================================
+villaNOVA Insurance Partners — Linked Intake + Application`;
+}
+
+document.getElementById('appForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  let ok=true;
+  this.querySelectorAll('[required]').forEach(el=>{
+    if(el.type==='radio'){if(![...document.querySelectorAll(`input[name="${el.name}"]`)].some(r=>r.checked))ok=false;}
+    else if(!el.value.trim()){el.classList.add('err');ok=false;}
+    else el.classList.remove('err');
+  });
+  if(!document.getElementById('certify').checked) ok=false;
+  if(!ok){document.getElementById('errBanner').style.display='block';document.getElementById('errBanner').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  document.getElementById('errBanner').style.display='none';
+  const d=collectApp();
+  const subj=`Application — ${d.legal_name||answers.biz_name||'New Client'} (${policyTitles[currentPolicy]})`;
+  
+  const btn=document.querySelector('.submit-btn');
+  const orig=btn.innerHTML;
+  btn.innerHTML='Submitting...';
+  btn.disabled=true;
+  
+  try{
+    const res=await fetch('https://formspree.io/f/mzdavvpj',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({_subject:subj,message:buildEmail(d),_replyto:d.contact_email||answers.contact_email||''})
+    });
+    if(!res.ok)throw new Error('Failed');
+    
+  setTimeout(()=>{
+    document.getElementById('appForm').style.display='none';
+    document.getElementById('successScreen').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  },500);
+  }catch(err){
+    alert('Submission error. Please email bill@novainsurancepartners.com directly.');
+    btn.innerHTML=orig;
+    btn.disabled=false;
+  }
+});
+
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  el.addEventListener('input',()=>el.classList.remove('err'));
+});
+
+renderQ();
+</script>
+</body>
+</html>
